@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: #1f242d;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 1200px);
+    padding: 12px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 999px;
+    background: linear-gradient(
+        135deg,
+        rgba(46, 54, 68, 0.56) 0%,
+        rgba(31, 36, 45, 0.38) 100%
+    );
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.3),
+        inset 0 -1px 1px rgba(124, 240, 61, 0.12),
+        0 12px 32px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Specular top-edge liquid glass sheen */
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent 10%,
+        rgba(255, 255, 255, 0.22) 38%,
+        rgba(124, 240, 61, 0.16) 62%,
+        transparent 90%
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    padding: 1px;
+}
+
+.navbar.scrolled {
+    background: linear-gradient(
+        135deg,
+        rgba(40, 47, 60, 0.72) 0%,
+        rgba(31, 36, 45, 0.58) 100%
+    );
+    border-color: rgba(124, 240, 61, 0.28);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.26),
+        inset 0 -1px 1px rgba(124, 240, 61, 0.18),
+        0 16px 38px rgba(0, 0, 0, 0.52);
+}
+
+.navbar .logo {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding-left: 4px;
+}
+
+.navbar .logo span {
+    color: #7cf03d;
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.navbar ul li {
+    list-style: none;
+}
+
+.navbar ul li a {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar ul li:hover a,
+.navbar ul li.active a {
+    color: #7cf03d;
+    background: rgba(124, 240, 61, 0.12);
+    border-color: rgba(124, 240, 61, 0.32);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 12px rgba(124, 240, 61, 0.16);
+}
+
+#menu-icon {
+    display: none;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px;
+}
+
+@media (max-width: 860px) {
+    .navbar {
+        top: 12px;
+        width: 94%;
+        padding: 10px 20px;
+    }
+
+    #menu-icon {
+        display: block;
+    }
+
+    .navbar ul {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        padding: 16px;
+        border-radius: 24px;
+        background: linear-gradient(
+            135deg,
+            rgba(40, 47, 60, 0.86) 0%,
+            rgba(31, 36, 45, 0.78) 100%
+        );
+        backdrop-filter: blur(22px) saturate(180%);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+            inset 0 1px 1px rgba(255, 255, 255, 0.24),
+            0 16px 36px rgba(0, 0, 0, 0.5);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        display: none;
+    }
+
+    .navbar ul.open {
+        display: flex;
+    }
+
+    .navbar ul li a {
+        width: 100%;
+        padding: 10px 16px;
+    }
+}
