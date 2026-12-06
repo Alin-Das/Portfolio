@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // 0. Cyberpunk Boot Loader Sequence
+    const cyberLoader = document.getElementById("cyber-loader");
+    const barFill = document.getElementById("cyber-bar-fill");
+    const percentEl = document.getElementById("cyber-percent");
+    const statusEl = document.getElementById("cyber-status");
+    const badgeTextEl = document.getElementById("cyber-badge-text");
+    const terminalEl = document.getElementById("cyber-terminal");
+    const hexEl = document.getElementById("cyber-hex");
+    const skipBtn = document.getElementById("cyber-skip-btn");
+
     // 1. Dynamic Footer Year
     const yearEl = document.getElementById("current-year");
     if (yearEl) {
@@ -15,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let roleIdx = 0;
     let charIdx = 0;
     let isDeleting = false;
+    let typingStarted = false;
 
     function typeRole() {
         if (!typedEl) return;
@@ -41,7 +52,127 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setTimeout(typeRole, delay);
     }
-    typeRole();
+
+    function startTypingRole() {
+        if (typingStarted) return;
+        typingStarted = true;
+        if (typedEl) typedEl.textContent = "";
+        typeRole();
+    }
+
+    if (cyberLoader) {
+        const bootSteps = [
+            { threshold: 6, cmd: "BOOTING KERNEL // UI_ENGINE_v4.2", tag: "[OK]", status: "MOUNTING CORE..." },
+            { threshold: 32, cmd: "LOADING STACK // REACT + NEXT.JS", tag: "[OK]", status: "COMPILING MODULES..." },
+            { threshold: 62, cmd: "SYNCING DESIGN // FIGMA_MATRIX", tag: "[OK]", status: "CALIBRATING SHADERS..." },
+            { threshold: 88, cmd: "VERIFYING IDENTITY // ALIN_DAS", tag: "[READY]", status: "ACCESS GRANTED" }
+        ];
+        let renderedSteps = 0;
+        let loaderClosed = false;
+        let rafId = null;
+
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const bootDuration = prefersReducedMotion ? 550 : 2150;
+        const startTime = performance.now();
+
+        const appendBootLine = (cmd, tag) => {
+            if (!terminalEl) return;
+            const line = document.createElement("div");
+            line.className = "cyber-terminal-line";
+
+            const left = document.createElement("span");
+            const prompt = document.createElement("span");
+            prompt.className = "prompt";
+            prompt.textContent = ">";
+            left.appendChild(prompt);
+            left.appendChild(document.createTextNode(cmd));
+
+            const right = document.createElement("span");
+            right.className = "ok";
+            right.textContent = tag;
+
+            line.appendChild(left);
+            line.appendChild(right);
+            terminalEl.appendChild(line);
+        };
+
+        const openShutters = (immediate = false) => {
+            if (loaderClosed) return;
+            loaderClosed = true;
+            if (rafId) cancelAnimationFrame(rafId);
+
+            if (barFill) barFill.style.width = "100%";
+            if (percentEl) percentEl.textContent = "100%";
+            if (statusEl) statusEl.textContent = "SYSTEM ONLINE // WELCOME";
+            if (badgeTextEl) badgeTextEl.textContent = "LINK ESTABLISHED";
+            cyberLoader.classList.add("is-complete");
+
+            const launchDelay = immediate || prefersReducedMotion ? 40 : 240;
+
+            setTimeout(() => {
+                document.body.classList.remove("is-loading");
+                cyberLoader.classList.add("is-opening");
+                startTypingRole();
+
+                setTimeout(() => {
+                    cyberLoader.classList.add("is-hidden");
+                    cyberLoader.setAttribute("aria-hidden", "true");
+                }, 800);
+            }, launchDelay);
+        };
+
+        const updateBoot = (now) => {
+            if (loaderClosed) return;
+            const elapsed = now - startTime;
+            const raw = Math.min(elapsed / bootDuration, 1);
+            // Cyberpunk stepped surge curve
+            const eased = raw < 1
+                ? Math.min(99, Math.floor((1 - Math.pow(1 - raw, 2.4)) * 100))
+                : 100;
+
+            if (barFill) barFill.style.width = `${eased}%`;
+            if (percentEl) percentEl.textContent = `${String(eased).padStart(2, "0")}%`;
+
+            if (hexEl && !prefersReducedMotion) {
+                const randHex = Math.floor(0x100000 + Math.random() * 0xEFFFFF)
+                    .toString(16)
+                    .toUpperCase();
+                hexEl.textContent = `MEM // 0x${randHex}`;
+            }
+
+            while (renderedSteps < bootSteps.length && eased >= bootSteps[renderedSteps].threshold) {
+                const step = bootSteps[renderedSteps];
+                appendBootLine(step.cmd, step.tag);
+                if (statusEl) statusEl.textContent = step.status;
+                renderedSteps++;
+            }
+
+            if (raw < 1) {
+                rafId = requestAnimationFrame(updateBoot);
+            } else {
+                openShutters(false);
+            }
+        };
+
+        if (typedEl) typedEl.textContent = "";
+        rafId = requestAnimationFrame(updateBoot);
+
+        if (skipBtn) {
+            skipBtn.addEventListener("click", () => openShutters(true));
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (!loaderClosed && e.key === "Escape") {
+                openShutters(true);
+            }
+        });
+
+        // Hard failsafe so the page is never blocked
+        setTimeout(() => openShutters(true), 4000);
+    } else {
+        document.body.classList.remove("is-loading");
+        startTypingRole();
+    }
 
     // 3. Mobile Navigation Toggle
     const menuIcon = document.getElementById("menu-icon");

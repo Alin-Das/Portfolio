@@ -6,12 +6,68 @@
     <title>Alin Das | UI/UX &amp; Front-End Portfolio</title>
     <link rel="stylesheet" href="style.css/header.css">
     <link rel="stylesheet" href="style.css/general.css">
+    <link rel="stylesheet" href="style.css/loader.css">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <noscript>
+        <style>
+            .cyber-loader { display: none !important; }
+            body.is-loading { overflow: auto !important; }
+            body.is-loading .navbar { opacity: 1 !important; transform: translateX(-50%) !important; }
+            body.is-loading .home-info, body.is-loading .prof { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
 </head>
-<body>
+<body class="is-loading">
+    <!-- Cyberpunk Opening Loader -->
+    <div class="cyber-loader" id="cyber-loader" role="status" aria-live="polite" aria-label="Loading Alin Das Portfolio">
+        <div class="cyber-shutter cyber-shutter--top"></div>
+        <div class="cyber-shutter cyber-shutter--bottom">
+            <div class="cyber-grid"></div>
+        </div>
+        <div class="cyber-scanlines"></div>
+        <div class="cyber-scanbeam"></div>
+
+        <div class="cyber-hud-corners" aria-hidden="true">
+            <span class="hud-corner hud-corner--tl"></span>
+            <span class="hud-corner hud-corner--tr"></span>
+            <span class="hud-corner hud-corner--bl"></span>
+            <span class="hud-corner hud-corner--br"></span>
+            <span class="hud-meta hud-meta--top-left">SYS.BOOT // V2.077</span>
+            <span class="hud-meta hud-meta--top-right" id="cyber-hex">MEM // 0x00A4F1</span>
+            <span class="hud-meta hud-meta--bottom-left">NODE // AIUB_DHAKA_BD</span>
+        </div>
+
+        <div class="cyber-core">
+            <div class="cyber-badge">
+                <span class="cyber-dot"></span>
+                <span id="cyber-badge-text">NEURAL LINK INITIALIZING</span>
+            </div>
+
+            <div class="cyber-logo-wrap">
+                <div class="cyber-glitch" data-text="ALIN.">ALIN<span class="dot">.</span></div>
+            </div>
+            <p class="cyber-sub">UI/UX &amp; FRONT-END_MATRIX // PORTFOLIO</p>
+
+            <div class="cyber-terminal" id="cyber-terminal" aria-hidden="true"></div>
+
+            <div class="cyber-progress-head">
+                <span class="cyber-status-label" id="cyber-status">LOADING MODULES...</span>
+                <span class="cyber-percent" id="cyber-percent">00%</span>
+            </div>
+
+            <div class="cyber-bar-track" aria-hidden="true">
+                <div class="cyber-bar-fill" id="cyber-bar-fill"></div>
+            </div>
+
+            <div class="cyber-footer-row">
+                <span id="cyber-coords">LAT 23.8103° N // LON 90.4125° E</span>
+                <button type="button" class="cyber-skip-btn" id="cyber-skip-btn" aria-label="Skip intro animation">SKIP [ESC]</button>
+            </div>
+        </div>
+    </div>
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <a href="#home" class="logo">ALIN<span>.</span></a>
